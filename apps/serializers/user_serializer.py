@@ -8,7 +8,13 @@ from apps.models import User
 class UserModelSerializer(ModelSerializer):
     class Meta:
         model = User
-        fields = '__all__'
+        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active',
+
+
+class UserDetailModelSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active',
 
 
 class RegisterModelSerializer(ModelSerializer):

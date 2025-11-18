@@ -1,13 +1,23 @@
 from drf_spectacular.utils import extend_schema
-from rest_framework.generics import GenericAPIView, CreateAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.generics import GenericAPIView, ListAPIView
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.status import HTTP_201_CREATED, HTTP_200_OK
+from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.models import User
-from apps.serializers import LoginModelSerializer, RegisterModelSerializer
+from apps.serializers import LoginModelSerializer, RegisterModelSerializer, UserModelSerializer
 
+
+@extend_schema(
+    tags=["Users"],
+    description="Ro'yhatdan o'tgan Foydalanuvchilar",
+)
+class UserListAPIView(ListAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserModelSerializer
+    permission_classes = (IsAuthenticated,)
 
 @extend_schema(
     tags=["Auth"],
@@ -63,4 +73,3 @@ class LoginAPIView(GenericAPIView):
             },
             status=HTTP_200_OK
         )
-

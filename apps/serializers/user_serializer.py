@@ -1,4 +1,3 @@
-from django.contrib.auth import authenticate
 from rest_framework.exceptions import ValidationError
 from rest_framework.fields import EmailField, CharField
 from rest_framework.serializers import Serializer, ModelSerializer
@@ -28,14 +27,19 @@ class RegisterModelSerializer(ModelSerializer):
         return user
 
 
-class LoginSerializer(Serializer):
+class LoginModelSerializer(Serializer):
     email = EmailField()
     password = CharField(write_only=True)
 
     def validate(self, attrs):
-        email = attrs.get('email')
-        password = attrs.get('password')
-        user = authenticate(email=email, password=password)
-        if not user:
+        email = attrs.get("email")
+        password = attrs.get("password")
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
             raise ValidationError("Invalid email or password")
-        return {"user": user}
+        if not user.check_password(password):
+            raise ValidationError("Invalid email or password")
+
+        attrs["user"] = user
+        return attrs

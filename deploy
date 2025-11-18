@@ -1,4 +1,4 @@
-/etc/nginx/sites-enabled/boxhub
+    /etc/nginx/sites-enabled/boxhub
 
 server {
     listen       8001;
@@ -13,7 +13,7 @@ server {
 
 }
 
-
+   api.qabul.lms-impulse.uz
 
 
 
@@ -89,7 +89,8 @@ ssl, github, oauth2, firewall
 nginx -t
 
 
-certbot --nginx -d xolmomin.falcon-uz.uz
+certbot --nginx -d imtihon.lms-impulse.uz
+certbot --nginx -d qabul.lms-impulse.uz
 
 
 
@@ -232,4 +233,20 @@ ln -s /etc/nginx/sites-available/dilshod_alijahon /etc/nginx/sites-enabled/
 
 [Install]
 WantedBy=multi-user.target
+
+
+
+ALLOWED_HOSTS = [
+    "api.impulsmi.uz",
+    "admin.impulsmi.uz",
+    "imtihon.impulsmi.uz",
+    "sessiya.impulsmi.uz",
+    "127.0.0.1",
+    "5.129.201.121",
+    "qabul.lms-impulse.uz",
+    "api.qabul.lms-impulse.uz",
+    "admin.lms-impulse.uz",
+    "imtihon.lms-impulse.uz",
+
+]
 

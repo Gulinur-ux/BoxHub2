@@ -3,10 +3,10 @@ from rest_framework.generics import GenericAPIView, ListAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.status import HTTP_201_CREATED, HTTP_200_OK
-from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.models import User
+from apps.pagination import StandardResultsSetPagination
 from apps.serializers import LoginModelSerializer, RegisterModelSerializer, UserModelSerializer
 
 
@@ -18,6 +18,8 @@ class UserListAPIView(ListAPIView):
     queryset = User.objects.all()
     serializer_class = UserModelSerializer
     permission_classes = (IsAuthenticated,)
+    pagination_class = StandardResultsSetPagination
+
 
 @extend_schema(
     tags=["Auth"],

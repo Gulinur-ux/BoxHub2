@@ -1,4 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import extend_schema
 from rest_framework.generics import ListCreateAPIView
 from rest_framework.permissions import AllowAny
 
@@ -8,6 +9,11 @@ from apps.pagination import StandardResultsSetPagination
 from apps.serializers import ProductModelSerializer, CategoryModelSerializer
 
 
+@extend_schema(
+    tags=["Product-Category"],
+    description="Mahsulotlar Royhati",
+    request=ProductModelSerializer,
+)
 class ProductListCreateAPIView(ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductModelSerializer
@@ -18,6 +24,11 @@ class ProductListCreateAPIView(ListCreateAPIView):
     pagination_class = StandardResultsSetPagination
 
 
+@extend_schema(
+    tags=["Product-Category"],
+    description="Mahsulotlar Royhati",
+    request=CategoryModelSerializer,
+)
 class CategoryListCreateAPIView(ListCreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategoryModelSerializer

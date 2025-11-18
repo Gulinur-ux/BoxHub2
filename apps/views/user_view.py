@@ -13,6 +13,7 @@ from apps.serializers import LoginModelSerializer, RegisterModelSerializer, User
 @extend_schema(
     tags=["Users"],
     description="Ro'yhatdan o'tgan Foydalanuvchilar",
+    request=UserModelSerializer,
 )
 class UserListAPIView(ListAPIView):
     queryset = User.objects.all()

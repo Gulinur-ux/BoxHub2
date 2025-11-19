@@ -3,6 +3,7 @@ import uuid
 from django.core.exceptions import ValidationError
 from django.db.models import Model, CharField, SlugField, DateTimeField, ForeignKey, CASCADE, DecimalField, ImageField
 from django.utils.text import slugify
+from django_ckeditor_5.fields import CKEditor5Field
 
 
 class SlugBasedModel(Model):
@@ -44,6 +45,7 @@ class Product(SlugBasedModel):
     price_in = DecimalField(max_digits=12, decimal_places=2, help_text="Kelish narxi (so‘mda)")
     price_out = DecimalField(max_digits=12, decimal_places=2, help_text="Sotish narxi (so‘mda)")
     image = ImageField(upload_to='products/', blank=True, null=True)
+    description = CKEditor5Field()
     price_discounted = DecimalField(
         max_digits=12,
         decimal_places=2,

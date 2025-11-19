@@ -16,11 +16,11 @@ JAZZMIN_SETTINGS = {
     "site_title": "BoxHub Admin",
     "site_header": "BoxHub Management",
     "site_brand": "BoxHub",
-    "site_logo": "static/img/boxhub_logo.png",  # static ichida saqlanadigan logo
-    "login_logo": "static/img/boxhub_logo.png",
-    "login_logo_dark": "static/img/boxhub_logo.png",
+    "site_logo": "static/img/jzr_coffee-20251119-0001.jpg",  # static ichida saqlanadigan logo
+    "login_logo": "static/img/jzr_coffee-20251119-0001.jpg",
+    "login_logo_dark": "static/img/jzr_coffee-20251119-0001.jpg",
     "site_logo_classes": "img-circle shadow-sm",
-    "site_icon": "static/img/boxhub_logo.png",
+    "site_icon": "static/img/jzr_coffee-20251119-0001.jpg",
     "welcome_sign": "Welcome to BoxHub Dashboard",
     "copyright": "© 2025 BoxHub. All rights reserved.",
     "index_title": "BoxHub boshqaruv paneli",

@@ -47,3 +47,14 @@ sudo nginx -t
 sudo systemctl reload nginx
 
 sudo certbot --nginx -d qabul.alphatex.uz
+
+
+qara men boshqatan npm build qilgan edim shu sababli emasmi bu xato ?
+
+pm2 restart all
+
+sudo systemctl reload nginx
+
+npm install
+npm run build
+pm2 restart all

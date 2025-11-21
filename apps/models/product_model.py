@@ -1,7 +1,8 @@
 import uuid
 
 from django.core.exceptions import ValidationError
-from django.db.models import Model, CharField, SlugField, DateTimeField, ForeignKey, CASCADE, DecimalField, ImageField
+from django.db.models import Model, CharField, SlugField, DateTimeField, ForeignKey, CASCADE, DecimalField, ImageField, \
+    IntegerField, TextChoices
 from django.utils.text import slugify
 from django_ckeditor_5.fields import CKEditor5Field
 
@@ -34,6 +35,24 @@ class Category(SlugBasedModel):
     class Meta:
         verbose_name = "Kategoriya"
         verbose_name_plural = "Kategoriyalar"
+
+    def __str__(self):
+        return self.name
+
+
+class CoffeeAndTea(SlugBasedModel):
+    class SIZES(TextChoices):
+        SIZE_200 = "200", "200 ml"
+        SIZE_300 = "300", "300 ml"
+        SIZE_400 = "400", "400 ml"
+        SIZE_500 = "500", "500 ml"
+        SIZE_700 = "700", "700 ml"
+
+    name = CharField(max_length=255)
+    size = CharField(max_length=255, choices=SIZES.choices)
+    price = IntegerField(default=0)
+    description = CKEditor5Field()
+    category = ForeignKey('apps.Category', CASCADE)
 
     def __str__(self):
         return self.name

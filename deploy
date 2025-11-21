@@ -1,14 +1,14 @@
     /etc/nginx/sites-enabled/boxhub
 
 server {
-    listen       8001;
-    server_name  148.93.183.201;
+    listen       8082;
+    server_name  176.124.200.170;
 
     location = /favicon.ico { access_log off; log_not_found off; }
 
     location / {
         include proxy_params;
-        proxy_pass http://unix:/var/www/boxhub/boxhub.sock;
+        proxy_pass http://unix:/var/www/boxhub/click.sock;
     }
 
 }
@@ -19,7 +19,7 @@ server {
 
 
 
-/etc/systemd/system/boxhub.service
+/etc/systemd/system/rv_click.service
 
 
 [Unit]
@@ -29,17 +29,17 @@ After=network.target
 [Service]
 User=root
 Group=www-data
-WorkingDirectory=/var/www/boxhub
-ExecStart=/var/www/boxhub/venv/bin/gunicorn --workers 3 --bind unix:/var/www/boxhub/boxhub.sock root.wsgi:application
+WorkingDirectory=/var/www/click
+ExecStart=/var/www/click/venv/bin/gunicorn --workers 3 --bind unix:/var/www/click/click.sock root.wsgi:application
 
 [Install]
 WantedBy=multi-user.target
 
 
 
-systemctl start boxhub.service
-systemctl enable boxhub.service
-systemctl status boxhub.service
+systemctl start rv_click.service
+systemctl enable rv_click.service
+systemctl status rv_click.service
 
 
 systemctl start service
@@ -68,7 +68,7 @@ ufw allow 8004
 
 
 /etc/nginx/sites-available/
-ln -s /etc/nginx/sites-available/boxhub /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/rv_nginx /etc/nginx/sites-enabled/
 
 /etc/nginx/sites-enabled/
 

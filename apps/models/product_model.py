@@ -23,8 +23,15 @@ class CoffeeAndTea(SlugBasedModel):
         SIZE_500 = "500", "500 ml"
         SIZE_700 = "700", "700 ml"
 
+    class SIZE_HOT_DOG(TextChoices):
+        HOT_DOG_1 = "1", "1"
+        HOT_DOG_2 = "2", "2"
+
     name = CharField(max_length=255)
-    size = CharField(max_length=255, choices=SIZES.choices)
+    size = CharField(max_length=255, choices=SIZES.choices, null=True, blank=True)
+    size_hot_dog = CharField(max_length=255, choices=SIZE_HOT_DOG.choices,
+                             default=SIZE_HOT_DOG.HOT_DOG_1, null=True,
+                             blank=True)
     price = IntegerField(default=0)
     description = CKEditor5Field()
     image = ImageField(upload_to='coffee/image/', null=True, blank=True)

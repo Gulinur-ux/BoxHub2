@@ -52,7 +52,12 @@ class CoffeeAndTea(SlugBasedModel):
     size = CharField(max_length=255, choices=SIZES.choices)
     price = IntegerField(default=0)
     description = CKEditor5Field()
+    image = ImageField(upload_to='coffee/image/')
     category = ForeignKey('apps.Category', CASCADE)
+
+    class Meta:
+        verbose_name = "Coffee & Tea"
+        verbose_name_plural = "Coffee & Tea"
 
     def __str__(self):
         return self.name

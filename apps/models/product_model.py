@@ -1,34 +1,9 @@
-import uuid
-
 from django.core.exceptions import ValidationError
-from django.db.models import Model, CharField, SlugField, DateTimeField, ForeignKey, CASCADE, DecimalField, ImageField, \
+from django.db.models import CharField, ForeignKey, CASCADE, DecimalField, ImageField, \
     IntegerField, TextChoices
-from django.utils.text import slugify
 from django_ckeditor_5.fields import CKEditor5Field
 
-
-class SlugBasedModel(Model):
-    name = CharField(max_length=255)
-    slug = SlugField(max_length=255, unique=True, editable=False)
-    created_at = DateTimeField(auto_now_add=True)
-    updated_at = DateTimeField(auto_now=True)
-
-    class Meta:
-        abstract = True
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            base_slug = slugify(self.name)  # <- title o‘rniga name ishlatildi
-            slug = base_slug
-            counter = 1
-
-            while self.__class__.objects.filter(slug=slug).exists():
-                slug = f"{base_slug}-{counter}"
-                counter += 1
-
-            self.slug = slug or str(uuid.uuid4())[:8]
-
-        super().save(*args, **kwargs)
+from apps.models import SlugBasedModel
 
 
 class Category(SlugBasedModel):
@@ -52,7 +27,7 @@ class CoffeeAndTea(SlugBasedModel):
     size = CharField(max_length=255, choices=SIZES.choices)
     price = IntegerField(default=0)
     description = CKEditor5Field()
-    image = ImageField(upload_to='coffee/image/')
+    image = ImageField(upload_to='coffee/image/', null=True, blank=True)
     category = ForeignKey('apps.Category', CASCADE)
 
     class Meta:

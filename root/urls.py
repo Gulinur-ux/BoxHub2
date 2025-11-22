@@ -8,6 +8,7 @@ from root.settings import MEDIA_URL, MEDIA_ROOT, STATIC_URL, STATIC_ROOT
 urlpatterns = [
                   path('admin/', admin.site.urls),
                   path('api/v1/', include('apps.urls')),
+                  path("ckeditor5/", include('django_ckeditor_5.urls')),
                   # YOUR PATTERNS
                   path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
                   # Optional UI:

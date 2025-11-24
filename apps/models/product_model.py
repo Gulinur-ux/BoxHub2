@@ -33,7 +33,7 @@ class CoffeeAndTea(SlugBasedModel):
                              default=SIZE_HOT_DOG.HOT_DOG_1, null=True,
                              blank=True)
     price = IntegerField(default=0)
-    description = CKEditor5Field()
+    preparation = CKEditor5Field()
     image = ImageField(upload_to='coffee/image/', null=True, blank=True)
     category = ForeignKey('apps.Category', CASCADE)
 

@@ -38,10 +38,20 @@ class CoffeeAndTeaModelSerializer(ModelSerializer):
     class Meta:
         model = CoffeeAndTea
         fields = (
-            'id', 'name', 'size', 'description', 'image', 'category'
+            'id', 'name', 'size', 'preparation', 'image', 'category'
         )
 
     def to_representation(self, instance):
         repr = super().to_representation(instance)
         repr['category'] = CategoryModelSerializer(instance.category).data
+        repr['sizes'] = [
+            {
+                "size": instance.size,
+                "price": instance.price,
+                "preparation": instance.preparation,
+            }
+        ]
+        repr.pop("size", None)
+        repr.pop("price", None)
+
         return repr

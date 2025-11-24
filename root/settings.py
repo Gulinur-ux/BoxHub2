@@ -14,14 +14,27 @@ ALLOWED_HOSTS = ['*']
 
 # todo Cors Settings
 CORS_ALLOW_ALL_ORIGINS = False
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+]
 CORS_ALLOW_CREDENTIALS = True
 
-CORS_ALLOWED_ORIGIN_REGEXES = [
-    r".*",
+CORS_ALLOW_HEADERS = [
+    "*",
+    "content-type",
+    "authorization",
+    "x-requested-with",
 ]
 
-CORS_ALLOW_HEADERS = ['*']
-CORS_ALLOW_METHODS = ['*']
+CORS_ALLOW_METHODS = [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+]
 
 INSTALLED_APPS = [
     'jazzmin',

@@ -10,6 +10,13 @@ SECRET_KEY = 'django-insecure-b)a8up9=_lnwi=f9r$q-!g%hx!g#e!wvl-805g25@b@_&+_5c5
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
+
+# todo Cors Settings
+
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_HEADERS = ['*']
+CORS_ALLOW_METHODS = ['*']
+
 INSTALLED_APPS = [
     'jazzmin',
     'django.contrib.admin',
@@ -26,10 +33,12 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'django_filters',
     'django_ckeditor_5',
+    "corsheaders",
 
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

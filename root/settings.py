@@ -3,6 +3,7 @@ from pathlib import Path
 
 from root.drf_settings import *
 from root.jazzmin_settings import *
+from root.jwt_settings import *
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

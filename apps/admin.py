@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Product, CoffeeAndTea, Settings
+from apps.models import Category, Product, CoffeeAndTea, Settings, CoffeeSize
 
 
 @admin.register(Category)
@@ -16,6 +16,7 @@ class ProductAdmin(admin.ModelAdmin):
 
 
 admin.site.register(CoffeeAndTea)
+admin.site.register(CoffeeSize)
 admin.site.register(Settings)
 
 admin.site.site_header = "Jzr Coffee"

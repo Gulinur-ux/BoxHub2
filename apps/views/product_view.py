@@ -46,5 +46,4 @@ class CoffeeAndTeaListCreateAPIView(ListCreateAPIView):
     queryset = CoffeeAndTea.objects.all()
     serializer_class = CoffeeAndTeaModelSerializer
     permission_classes = (AllowAny,)
-    # permission_classes = (IsAuthenticated,)
     pagination_class = StandardResultsSetPagination

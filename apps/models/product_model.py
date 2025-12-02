@@ -1,6 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.db.models import CharField, ForeignKey, CASCADE, DecimalField, ImageField, \
-    IntegerField, TextChoices
+    IntegerField, Model
 from django_ckeditor_5.fields import CKEditor5Field
 
 from apps.models import SlugBasedModel
@@ -16,26 +16,9 @@ class Category(SlugBasedModel):
 
 
 class CoffeeAndTea(SlugBasedModel):
-    class SIZES(TextChoices):
-        SIZE_200 = "200", "200 ml"
-        SIZE_300 = "300", "300 ml"
-        SIZE_400 = "400", "400 ml"
-        SIZE_500 = "500", "500 ml"
-        SIZE_700 = "700", "700 ml"
-
-    class SIZE_HOT_DOG(TextChoices):
-        HOT_DOG_1 = "1", "1"
-        HOT_DOG_2 = "2", "2"
-
     name = CharField(max_length=255)
-    size = CharField(max_length=255, choices=SIZES.choices, null=True, blank=True)
-    size_hot_dog = CharField(max_length=255, choices=SIZE_HOT_DOG.choices,
-                             default=SIZE_HOT_DOG.HOT_DOG_1, null=True,
-                             blank=True)
-    price = IntegerField(default=0)
-    preparation = CKEditor5Field()
     image = ImageField(upload_to='coffee/image/', null=True, blank=True)
-    category = ForeignKey('apps.Category', CASCADE)
+    category = ForeignKey('apps.Category', CASCADE, related_name='coffee_products')
 
     class Meta:
         verbose_name = "Coffee & Tea"
@@ -43,6 +26,28 @@ class CoffeeAndTea(SlugBasedModel):
 
     def __str__(self):
         return self.name
+
+
+class CoffeeSize(Model):
+    SIZES = [
+        (200, "200 ml"),
+        (300, "300 ml"),
+        (400, "400 ml"),
+        (500, "500 ml"),
+        (700, "700 ml"),
+    ]
+
+    product = ForeignKey(CoffeeAndTea, CASCADE, related_name="sizes")
+    size = IntegerField(choices=SIZES, null=True, blank=True)
+    price = IntegerField()
+    preparation = CKEditor5Field(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.product.name} - {self.size} ml"
+
+    class Meta:
+        verbose_name = "Size of Coffee & Tea"
+        verbose_name_plural = "Size of Coffee & Tea"
 
 
 class Product(SlugBasedModel):

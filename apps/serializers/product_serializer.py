@@ -1,6 +1,6 @@
 from rest_framework.serializers import ModelSerializer
 
-from apps.models import Product, Category, CoffeeAndTea
+from apps.models import Product, Category, CoffeeAndTea, CoffeeSize
 
 
 class CategoryModelSerializer(ModelSerializer):
@@ -34,24 +34,16 @@ class ProductModelSerializer(ModelSerializer):
         return repr
 
 
+class CoffeeSizeModelSerializer(ModelSerializer):
+    class Meta:
+        model = CoffeeSize
+        fields = ('size', 'price', 'preparation')
+
+
 class CoffeeAndTeaModelSerializer(ModelSerializer):
+    sizes = CoffeeSizeModelSerializer(many=True, read_only=True)
+    category = CategoryModelSerializer(read_only=True)
+
     class Meta:
         model = CoffeeAndTea
-        fields = (
-            'id', 'name', 'size', 'preparation', 'image', 'category'
-        )
-
-    def to_representation(self, instance):
-        repr = super().to_representation(instance)
-        repr['category'] = CategoryModelSerializer(instance.category).data
-        repr['sizes'] = [
-            {
-                "size": instance.size,
-                "price": instance.price,
-                "preparation": instance.preparation,
-            }
-        ]
-        repr.pop("size", None)
-        repr.pop("price", None)
-
-        return repr
+        fields = ('id', 'name', 'image', 'category', 'sizes')

@@ -8,19 +8,19 @@ from apps.models import User
 class UserModelSerializer(ModelSerializer):
     class Meta:
         model = User
-        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active',
+        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active', 'user_type',
 
 
 class UserDetailModelSerializer(ModelSerializer):
     class Meta:
         model = User
-        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active',
+        fields = 'id', 'username', 'email', 'first_name', 'last_name', 'is_active', 'user_type',
 
 
 class RegisterModelSerializer(ModelSerializer):
     class Meta:
         model = User
-        fields = ['email', 'first_name', 'last_name', 'password']
+        fields = ('email', 'first_name', 'last_name', 'password',)
 
     def create(self, validated_data):
         user = User.objects.create(
